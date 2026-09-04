@@ -105,7 +105,6 @@ LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch"
 # CycloneDX SBOM and VEX generation
 INHERIT += "cyclonedx-export"
 
-# Barys: Additional variables
 IMAGE_INSTALL:append = " dhcpcd5 ethtool swap-manager ethernet-config dbus dbus-glib"
 
 PACKAGECONFIG:remove = "avahi"
@@ -114,3 +113,8 @@ DISTRO_FEATURES:remove = "avahi zeroconf"
 ENABLE_UART = "1"
 OS_DEVELOPMENT:raspberrypi3-64 = "1"
 
+
+# pseudo 1.9.0 cannot resolve the relative *at() syscalls GNU tar 1.34+ issues,
+# which fails do_package with "Cannot mkdir: Bad address". Build tar-native
+# instead of using the host tar.
+ASSUME_PROVIDED:remove = "tar-native"
