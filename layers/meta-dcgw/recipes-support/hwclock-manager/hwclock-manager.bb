@@ -1,6 +1,5 @@
 DESCRIPTION = "Swap file management service"
 LICENSE = "CLOSED"
-
 inherit systemd
 
 SYSTEMD_SERVICE:${PN} = "enable-hwclock.service"
