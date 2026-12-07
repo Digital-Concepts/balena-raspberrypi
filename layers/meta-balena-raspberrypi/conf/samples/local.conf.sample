@@ -104,6 +104,7 @@ LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch"
 
 # CycloneDX SBOM and VEX generation
 INHERIT += "cyclonedx-export"
+INHERIT += "cve-check"
 
 IMAGE_INSTALL:append = " dhcpcd5 ethtool swap-manager ethernet-config dbus dbus-glib"
 
